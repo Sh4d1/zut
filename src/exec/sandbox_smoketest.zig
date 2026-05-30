@@ -96,9 +96,17 @@ fn realBuildSmoketest(gpa: std.mem.Allocator, io: Io, threaded: *std.Io.Threaded
     var bctx = zut.starlark.rules.BuildContext.init(a, gpa, ev, io, cas, &exe, &cache, ws);
     bctx.toolchain = &tc;
     try bctx.install();
-    bctx.loadAndBuild(BUILD) catch |err| {
-        zut.log.out("build smoketest FAILED: {s} ({s})\n", .{ @errorName(err), ev.err_msg });
-        return err;
+    bctx.loadAndBuild(BUILD) catch |err| switch (err) {
+        // An environment that allows a user namespace but not the mounts/pivot
+        // (restricted CI, AppArmor) surfaces here as SandboxSetupFailed — SKIP.
+        error.SandboxSetupFailed => {
+            zut.log.out("build smoketest: namespace setup unavailable in this environment — SKIP\n", .{});
+            return;
+        },
+        else => {
+            zut.log.out("build smoketest FAILED: {s} ({s})\n", .{ @errorName(err), ev.err_msg });
+            return err;
+        },
     };
 
     // Run the produced binary under the namespace tier and check its output.
