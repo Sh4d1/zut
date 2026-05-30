@@ -1,0 +1,10 @@
+# Zig build artifacts
+/zig-out/
+/.zig-cache/
+
+# zut workspace build state (CAS, action cache, work dir) + materialized outputs
+.zut/
+zut-out/
+
+# mdBook rendered output
+/docs/book/book/

@@ -1,0 +1,20 @@
+[book]
+title = "The zut Book"
+description = "Guide to zut — a hermetic, incremental, content-addressed build system in Zig, with Rust and Zig as first-class languages."
+authors = ["The zut contributors"]
+language = "en"
+src = "src"
+
+[output.html]
+default-theme = "rust"
+preferred-dark-theme = "ayu"
+git-repository-url = "https://github.com/Sh4d1/zut"
+edit-url-template = "https://github.com/Sh4d1/zut/edit/main/docs/book/{path}"
+additional-css = []
+
+[output.html.fold]
+enable = true
+level = 1
+
+[output.html.search]
+enable = true
